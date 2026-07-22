@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Available Jobs</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#2196F3;
+    color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💼 Posted Jobs</h1>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Company</th>
+<th>Role</th>
+<th>Location</th>
+<th>Salary</th>
+<th>CGPA</th>
+</tr>
+
+{% for job in jobs %}
+
+<tr>
+
+<td>{{ job[0] }}</td>
+<td>{{ job[1] }}</td>
+<td>{{ job[2] }}</td>
+<td>{{ job[3] }}</td>
+<td>{{ job[4] }}</td>
+<td>{{ job[5] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/company_dashboard">
+<button>⬅ Back</button>
+</a>
+
+</div>
+
+</body>
+
+</html>

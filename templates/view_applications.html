@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>View Applications</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+    table{
+        width:100%;
+        border-collapse:collapse;
+        margin-top:20px;
+    }
+
+    th,td{
+        border:1px solid #ddd;
+        padding:12px;
+        text-align:center;
+    }
+
+    th{
+        background:#2196F3;
+        color:white;
+    }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📄 Student Applications</h1>
+
+<table>
+
+<tr>
+    <th>Company</th>
+    <th>Student Email</th>
+    <th>Job Role</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+{% for app in applications %}
+
+<tr>
+    <td>{{ app[0] }}</td>
+    <td>{{ app[1] }}</td>
+    <td>{{ app[2] }}</td>
+
+<td>
+<td>
+{% if app[3] == "Approved" %}
+    <span style="color:green;font-weight:bold;">Approved</span>
+
+{% elif app[3] == "Rejected" %}
+    <span style="color:red;font-weight:bold;">Rejected</span>
+
+{% else %}
+    <span style="color:orange;font-weight:bold;">Applied</span>
+{% endif %}
+</td>
+
+{% if app[3] == "Applied" %}
+
+<a href="/approve/{{ app[4] }}">
+    <button style="background:green;color:white;">Approve</button>
+</a>
+
+<a href="/reject/{{ app[4] }}">
+    <button style="background:red;color:white;">Reject</button>
+</a>
+
+{% else %}
+
+<b>{{ app[3] }}</b>
+
+{% endif %}
+
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/company_dashboard">
+    <button>⬅ Back</button>
+</a>
+
+</div>
+
+</body>
+</html>

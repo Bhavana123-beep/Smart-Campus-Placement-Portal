@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Post Job</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💼 Post Job</h1>
+
+<form action="/post_job" method="POST">
+
+<input type="text" name="company_name" placeholder="Company Name" required>
+
+<input type="text" name="job_role" placeholder="Job Role" required>
+
+<input type="text" name="location" placeholder="Location" required>
+
+<input type="number" name="salary" placeholder="Salary (LPA)" required>
+
+<input type="number" step="0.01" name="cgpa" placeholder="Minimum CGPA" required>
+
+<button type="submit">Post Job</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>👨‍💼 Admin Dashboard</h1>
+
+    <h3>Welcome Admin</h3>
+
+    <br>
+
+    <a href="/view_students">
+        <button>👨‍🎓 View Students</button>
+    </a>
+
+    <br><br>
+
+    <a href="/view_companies">
+        <button>🏢 View Companies</button>
+    </a>
+
+    <br><br>
+
+    <a href="/">
+        <button>🚪 Logout</button>
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎓 Student Dashboard</h1>
+
+    <h3>Welcome {{ student_name }}</h3>
+
+    <br>
+
+    <a href="/student_profile">
+        <button>📄 My Profile</button>
+    </a>
+
+    <br><br>
+
+    <a href="/available_jobs">
+        <button>💼 Available Jobs</button>
+    </a>
+
+    <br><br>
+
+    <a href="/my_applications">
+        <button>📑 My Applications</button>
+    </a>
+
+    <br><br>
+
+    <a href="/">
+        <button>🚪 Logout</button>
+    </a>
+
+</div>
+
+</body>
+
+</html>

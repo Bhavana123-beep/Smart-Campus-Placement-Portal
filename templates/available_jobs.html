@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Available Jobs</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+<style>
+
+.container{
+    width:95%;
+    max-width:1200px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#2196F3;
+    color:white;
+}
+
+button{
+    width:auto;
+    padding:8px 20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💼 Available Jobs</h1>
+
+<table>
+
+<tr>
+    <th>Company</th>
+    <th>Job Role</th>
+    <th>Location</th>
+    <th>Salary (LPA)</th>
+    <th>Minimum CGPA</th>
+    <th>Action</th>
+</tr>
+
+{% for job in jobs %}
+
+<tr>
+
+<td>{{ job[1] }}</td>
+<td>{{ job[2] }}</td>
+<td>{{ job[3] }}</td>
+<td>{{ job[4] }}</td>
+<td>{{ job[5] }}</td>
+
+<td>
+    <form action="/apply_job" method="POST">
+        <input type="hidden" name="company_name" value="{{ job[1] }}">
+        <input type="hidden" name="job_role" value="{{ job[2] }}">
+        <button type="submit">Apply</button>
+    </form>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/student_dashboard">
+<button>⬅ Back</button>
+</a>
+
+</div>
+
+</body>
+
+</html>

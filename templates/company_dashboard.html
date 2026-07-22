@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Company Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🏢 Company Dashboard</h1>
+
+<p>Welcome {{ company[1] }}</p>
+
+<div class="buttons">
+
+<a href="/post_job">
+<button>💼 Post Job</button>
+</a>
+<a href="/view_applications">
+    <button>View Applications</button>
+</a>
+
+<a href="/view_jobs">
+<button>📋 View My Jobs</button>
+</a>
+
+<a href="/">
+<button>🚪 Logout</button>
+</a>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
